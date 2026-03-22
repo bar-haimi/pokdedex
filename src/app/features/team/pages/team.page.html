@@ -1,0 +1,23 @@
+<section class="team">
+  <h2>צוות פוקימונים</h2>
+  <p class="meta">עד 6 פוקימונים · כרגע בצוות: <strong>{{ team.count() }}</strong></p>
+
+  @if (loading()) {
+    <p class="status">טוען…</p>
+  } @else if (!list().length) {
+    <p class="empty">הצוות ריק. מהפוקידקס או מחלון הפרטים ניתן להוסיף פוקימונים.</p>
+  } @else {
+    <div class="grid">
+      @for (p of list(); track p.id) {
+        <div class="slot">
+          <app-pokemon-card [pokemon]="p" (selected)="openDetail(p.id)" />
+          <button type="button" class="remove" (click)="remove(p.id)">הסר מהצוות</button>
+        </div>
+      }
+    </div>
+  }
+
+  @if (selectedId(); as id) {
+    <app-pokemon-details-page [pokemonId]="id" (closed)="closeDetail()" />
+  }
+</section>

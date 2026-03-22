@@ -1,0 +1,35 @@
+<section class="pokedex">
+  <header class="head">
+    <h1>פוקידקס</h1>
+    <p class="sub">רשימת פוקימונים (דור ראשון) · חיפוש, סינון ומיון</p>
+  </header>
+
+  @if (store.loading()) {
+    <p class="banner">טוען פוקימונים… (ייתכן שייקח כמה שניות)</p>
+  }
+  @if (store.error(); as err) {
+    <p class="banner error">{{ err }}</p>
+  }
+
+  <div class="toolbar">
+    <app-pokemon-search />
+    <div class="sort">
+      <label>
+        <span>מיון</span>
+        <select [value]="store.sort()" (change)="onSortChange($event)">
+          @for (opt of sortOptions; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <app-pokemon-filter />
+
+  <app-pokemon-list (openDetail)="openDetail($event)" />
+
+  @if (selectedId(); as id) {
+    <app-pokemon-details-page [pokemonId]="id" (closed)="closeDetail()" />
+  }
+</section>

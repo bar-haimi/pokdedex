@@ -1,0 +1,55 @@
+<section class="shop">
+  <header>
+    <h1>חנות</h1>
+    <p class="sub">רכישת חפצים · סינון לפי קטגוריה · עגלת קניות</p>
+  </header>
+
+  <div class="layout">
+    <div class="catalog">
+      <div class="filters">
+        @for (c of categories; track c.id) {
+          <button
+            type="button"
+            class="chip"
+            [class.active]="category() === c.id"
+            (click)="setCategory(c.id)"
+          >
+            {{ c.label }}
+          </button>
+        }
+      </div>
+
+      <div class="grid">
+        @for (it of filtered(); track it.id) {
+          <app-item-card [item]="it" (addToCart)="addLine(it)" />
+        }
+      </div>
+    </div>
+
+    <aside class="cart">
+      <h2>עגלת קניות</h2>
+      @if (!cart.all().length) {
+        <p class="empty">העגלה ריקה</p>
+      } @else {
+        <ul>
+          @for (line of cart.all(); track line.item.id) {
+            <li>
+              <div class="row">
+                <span class="n">{{ line.item.name }}</span>
+                <span class="p">₪{{ line.item.price }} × {{ line.quantity }}</span>
+              </div>
+              <div class="qty">
+                <button type="button" (click)="dec(line.item.id)">−</button>
+                <span>{{ line.quantity }}</span>
+                <button type="button" (click)="inc(line.item.id)">+</button>
+                <button type="button" class="del" (click)="removeLine(line.item.id)">הסר</button>
+              </div>
+            </li>
+          }
+        </ul>
+        <p class="total">סה״כ: <strong>₪{{ cart.totalPrice() }}</strong></p>
+        <button type="button" class="clear" (click)="cart.clear()">רוקן עגלה</button>
+      }
+    </aside>
+  </div>
+</section>

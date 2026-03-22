@@ -1,0 +1,15 @@
+<div class="filter">
+  <span class="title">סינון לפי סוג</span>
+  <div class="chips">
+    @for (opt of typeOptions; track opt.id) {
+      <button
+        type="button"
+        class="chip"
+        [class.active]="isOn(opt.id)"
+        (click)="toggle(opt.id)"
+      >
+        {{ opt.label }}
+      </button>
+    }
+  </div>
+</div>

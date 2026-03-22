@@ -1,0 +1,60 @@
+.pokedex {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.head {
+  h1 {
+    margin: 0;
+    font-size: 1.75rem;
+  }
+
+  .sub {
+    margin: 0.35rem 0 0;
+    color: var(--ph-muted);
+    font-size: 0.95rem;
+  }
+}
+
+.banner {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: rgb(99 102 241 / 0.12);
+  border: 1px solid var(--ph-border);
+
+  &.error {
+    background: rgb(248 113 113 / 0.12);
+    border-color: rgb(248 113 113 / 0.35);
+    color: #fecaca;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.sort {
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ph-muted);
+  }
+
+  select {
+    min-width: 12rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--ph-border);
+    background: var(--ph-surface);
+    color: var(--ph-text);
+    font-size: 0.95rem;
+  }
+}

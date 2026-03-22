@@ -1,0 +1,21 @@
+/** Common Pokémon types for filter UI (Hebrew labels) */
+export const POKEMON_TYPE_OPTIONS: { id: string; label: string }[] = [
+  { id: 'normal', label: 'נורמלי' },
+  { id: 'fire', label: 'אש' },
+  { id: 'water', label: 'מים' },
+  { id: 'electric', label: 'חשמל' },
+  { id: 'grass', label: 'דשא' },
+  { id: 'ice', label: 'קרח' },
+  { id: 'fighting', label: 'לחימה' },
+  { id: 'poison', label: 'רעל' },
+  { id: 'ground', label: 'קרקע' },
+  { id: 'flying', label: 'מעופף' },
+  { id: 'psychic', label: 'על חושי' },
+  { id: 'bug', label: 'חרק' },
+  { id: 'rock', label: 'סלע' },
+  { id: 'ghost', label: 'רוח' },
+  { id: 'dragon', label: 'דרקון' },
+  { id: 'dark', label: 'אפל' },
+  { id: 'steel', label: 'פלדה' },
+  { id: 'fairy', label: 'פיה' },
+];

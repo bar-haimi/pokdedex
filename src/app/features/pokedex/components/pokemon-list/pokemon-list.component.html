@@ -1,0 +1,5 @@
+<div class="grid">
+  @for (p of store.filtered(); track p.id) {
+    <app-pokemon-card [pokemon]="p" (selected)="openDetail.emit(p.id)" />
+  }
+</div>

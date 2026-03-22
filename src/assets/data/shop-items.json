@@ -1,0 +1,66 @@
+[
+  {
+    "id": "poke-ball",
+    "name": "פוקי בול",
+    "description": "כדור בסיסי ללכידת פוקימונים.",
+    "price": 200,
+    "category": "ball",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png"
+  },
+  {
+    "id": "great-ball",
+    "name": "גרייט בול",
+    "description": "סיכוי טוב יותר מפוקי בול.",
+    "price": 600,
+    "category": "ball",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png"
+  },
+  {
+    "id": "ultra-ball",
+    "name": "אולטרה בול",
+    "description": "כדור איכותי ללכידה קשה.",
+    "price": 1200,
+    "category": "ball",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ultra-ball.png"
+  },
+  {
+    "id": "potion",
+    "name": "שיקוי",
+    "description": "משחזר מעט נקודות חיים.",
+    "price": 300,
+    "category": "medicine",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/potion.png"
+  },
+  {
+    "id": "super-potion",
+    "name": "סופר שיקוי",
+    "description": "משחזר יותר נקודות חיים.",
+    "price": 700,
+    "category": "medicine",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/super-potion.png"
+  },
+  {
+    "id": "revive",
+    "name": "החייאה",
+    "description": "מחייה פוקימון מחוסר הכרה.",
+    "price": 1500,
+    "category": "medicine",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/revive.png"
+  },
+  {
+    "id": "x-attack",
+    "name": "אקס התקפה",
+    "description": "מגביר התקפה בקרב.",
+    "price": 500,
+    "category": "battle",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/x-attack.png"
+  },
+  {
+    "id": "x-defense",
+    "name": "אקס הגנה",
+    "description": "מגביר הגנה בקרב.",
+    "price": 550,
+    "category": "battle",
+    "imageUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/x-defense.png"
+  }
+]

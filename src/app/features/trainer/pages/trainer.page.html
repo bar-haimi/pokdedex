@@ -1,0 +1,17 @@
+<section class="trainer">
+  <header>
+    <h1>עמוד המאמן</h1>
+    <p class="sub">מועדפים וצוות הפוקימונים שלך</p>
+  </header>
+
+  <nav class="tabs" aria-label="מקטעי מאמן">
+    <a
+      routerLink="favorites"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >מועדפים</a>
+    <a routerLink="team" routerLinkActive="active">צוות</a>
+  </nav>
+
+  <router-outlet />
+</section>

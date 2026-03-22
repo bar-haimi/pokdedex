@@ -1,0 +1,16 @@
+<header class="nav">
+  <a routerLink="/pokedex" class="brand">PokéHub</a>
+  <nav class="links">
+    <a routerLink="/pokedex" routerLinkActive="active">פוקידקס</a>
+    <a routerLink="/trainer" routerLinkActive="active">מאמן</a>
+    <a routerLink="/shop" routerLinkActive="active">חנות</a>
+    @if (auth.isAdmin()) {
+      <a routerLink="/admin" routerLinkActive="active">אדמין</a>
+    }
+  </nav>
+  <div class="tools">
+    <button type="button" class="ghost" (click)="toggleAdmin()">
+      {{ auth.isAdmin() ? 'בטל אדמין' : 'הפעל מצב אדמין (הדגמה)' }}
+    </button>
+  </div>
+</header>

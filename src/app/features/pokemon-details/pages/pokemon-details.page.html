@@ -1,0 +1,57 @@
+<div class="backdrop" (click)="close()" (keydown.escape)="close()" tabindex="-1" role="presentation"></div>
+<div class="dialog" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+  <button type="button" class="close-x" (click)="close()" aria-label="סגור">×</button>
+
+  @if (loading()) {
+    <p class="status">טוען…</p>
+  } @else if (error(); as err) {
+    <p class="status error">{{ err }}</p>
+  } @else if (detail(); as d) {
+    <div class="body">
+      <div class="hero">
+        <img [src]="d.imageUrl" [alt]="d.name" />
+      </div>
+      <div class="content">
+        <h2 class="name">{{ d.name }}</h2>
+        <div class="types">
+          @for (t of d.types; track t) {
+            <span class="type">{{ t }}</span>
+          }
+        </div>
+        <p class="hw">גובה: {{ d.heightM }} מ׳ · משקל: {{ d.weightKg }} ק״ג</p>
+
+        <h3>סטטיסטיקות</h3>
+        <ul class="stats">
+          @for (s of statEntries(d); track s.key) {
+            <li>
+              <span>{{ s.label }}</span>
+              <span class="val">{{ s.value }}</span>
+            </li>
+          }
+        </ul>
+
+        <h3>יכולות</h3>
+        <ul class="abilities">
+          @for (a of d.abilities; track a.name + a.isHidden) {
+            <li>
+              {{ a.name }}
+              @if (a.isHidden) {
+                <span class="hidden">(נסתרת)</span>
+              }
+            </li>
+          }
+        </ul>
+
+        <div class="actions">
+          <button type="button" class="btn secondary" (click)="toggleFavorite()">
+            {{ favorites.isFavorite(d.id) ? 'הסר ממועדפים' : 'הוסף למועדפים' }}
+          </button>
+          <button type="button" class="btn primary" (click)="addToTeam()">הוסף לצוות</button>
+        </div>
+        @if (teamHint(); as hint) {
+          <p class="hint">{{ hint }}</p>
+        }
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,106 @@
+<section class="admin">
+  <header>
+    <h1>ניהול חנות (אדמין)</h1>
+    <p class="sub">עריכת מחירים, הוספה ומחיקה של חפצים</p>
+  </header>
+
+  <div class="grid">
+    <div class="list">
+      <h2>חפצים</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>שם</th>
+            <th>קטגוריה</th>
+            <th>מחיר</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (it of items(); track it.id) {
+            <tr>
+              <td>{{ it.name }}</td>
+              <td>{{ it.category }}</td>
+              <td>₪{{ it.price }}</td>
+              <td class="actions">
+                <button type="button" (click)="edit(it)">ערוך</button>
+                <button type="button" class="danger" (click)="remove(it.id)">מחק</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <form class="form" (submit)="$event.preventDefault(); save()">
+      <h2>{{ isNew() ? 'חפץ חדש' : 'עריכת חפץ' }}</h2>
+
+      @if (!isNew()) {
+        <label>
+          מזהה
+          <input type="text" [value]="draft().id" disabled />
+        </label>
+      }
+
+      <label>
+        שם
+        <input
+          type="text"
+          [ngModel]="draft().name"
+          (ngModelChange)="updateDraft('name', $event)"
+          name="name"
+          required
+        />
+      </label>
+
+      <label>
+        תיאור
+        <textarea
+          rows="3"
+          [ngModel]="draft().description"
+          (ngModelChange)="updateDraft('description', $event)"
+          name="desc"
+        ></textarea>
+      </label>
+
+      <label>
+        מחיר
+        <input
+          type="number"
+          min="0"
+          [ngModel]="draft().price"
+          (ngModelChange)="updatePrice($event)"
+          name="price"
+        />
+      </label>
+
+      <label>
+        קטגוריה
+        <select
+          [ngModel]="draft().category"
+          (ngModelChange)="updateDraft('category', $event)"
+          name="cat"
+        >
+          @for (c of categories; track c.id) {
+            <option [value]="c.id">{{ c.label }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        כתובת תמונה
+        <input
+          type="url"
+          [ngModel]="draft().imageUrl"
+          (ngModelChange)="updateDraft('imageUrl', $event)"
+          name="img"
+        />
+      </label>
+
+      <div class="btns">
+        <button type="submit" class="primary">שמור</button>
+        <button type="button" (click)="startNew()">חדש</button>
+      </div>
+    </form>
+  </div>
+</section>

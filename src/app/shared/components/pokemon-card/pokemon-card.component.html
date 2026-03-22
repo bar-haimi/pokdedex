@@ -1,0 +1,15 @@
+<button type="button" class="card" (click)="selected.emit()">
+  <div class="art">
+    <img [src]="pokemon().imageUrl" [alt]="pokemon().name" loading="lazy" />
+  </div>
+  <div class="meta">
+    <span class="id">#{{ pokemon().id.toString().padStart(3, '0') }}</span>
+    <h3 class="name">{{ pokemon().name }}</h3>
+    <div class="types">
+      @for (t of pokemon().types; track t) {
+        <span class="type">{{ t }}</span>
+      }
+    </div>
+    <span class="hint">צפייה בפרטים</span>
+  </div>
+</button>

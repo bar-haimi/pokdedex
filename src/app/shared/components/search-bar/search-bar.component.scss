@@ -1,0 +1,22 @@
+.search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  .label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ph-muted);
+  }
+
+  input {
+    width: 100%;
+    max-width: 22rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--ph-border);
+    background: var(--ph-surface);
+    color: var(--ph-text);
+    font-size: 1rem;
+  }
+}

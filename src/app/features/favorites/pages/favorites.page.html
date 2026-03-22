@@ -1,0 +1,20 @@
+<section class="favorites">
+  <h2>מועדפים</h2>
+  <p class="meta">סה״כ מועדפים: <strong>{{ favorites.count() }}</strong></p>
+
+  @if (loading()) {
+    <p class="status">טוען…</p>
+  } @else if (!list().length) {
+    <p class="empty">עדיין לא סימנת פוקימונים כמועדפים. חזור לפוקידקס ובחר בקלף.</p>
+  } @else {
+    <div class="grid">
+      @for (p of list(); track p.id) {
+        <app-pokemon-card [pokemon]="p" (selected)="openDetail(p.id)" />
+      }
+    </div>
+  }
+
+  @if (selectedId(); as id) {
+    <app-pokemon-details-page [pokemonId]="id" (closed)="closeDetail()" />
+  }
+</section>
